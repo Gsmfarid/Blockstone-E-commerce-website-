@@ -1,0 +1,8 @@
+{
+  "name": "Black Stone Fashion",
+  "description": "A premium and elegant fashion e-commerce platform offering the latest trends in Men's and Women's wear. Features a high-end UI, product galleries, and an AI-powered Style Advisor.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
