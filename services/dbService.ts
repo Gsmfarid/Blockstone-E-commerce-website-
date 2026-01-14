@@ -85,9 +85,18 @@ export const dbService = {
         return FALLBACK_PRODUCTS;
       }
       
-      return data as Product[];
+      // Ensure arrays are handled correctly if they come back as null
+      const formattedData = data.map(p => ({
+        ...p,
+        images: p.images || [p.image],
+        sizes: p.sizes || [],
+        colors: p.colors || [],
+        specs: p.specs || []
+      }));
+      
+      return formattedData as Product[];
     } catch (err: any) {
-      console.error("Critical error fetching products from Supabase:", err?.message || err);
+      console.error("Critical error fetching products from Supabase:", err?.message || "Internal Service Error");
       return FALLBACK_PRODUCTS;
     }
   },
@@ -108,7 +117,7 @@ export const dbService = {
       }
       return data as Product;
     } catch (err: any) {
-      console.error("Error in getProductById:", err?.message || err);
+      console.error("Error in getProductById:", err?.message || "Internal Service Error");
       return null;
     }
   },
@@ -141,7 +150,7 @@ export const dbService = {
       }
       return true;
     } catch (err: any) {
-      console.error("Error saving order to Supabase:", err?.message || err);
+      console.error("Error saving order to Supabase:", err?.message || "Internal Service Error");
       return false;
     }
   },
@@ -168,7 +177,7 @@ export const dbService = {
         console.error("Supabase Profile Sync Error:", error.message || "Failed to sync profile");
       }
     } catch (err: any) {
-      console.error("Error syncing user profile:", err?.message || err);
+      console.error("Error syncing user profile:", err?.message || "Internal Service Error");
     }
   }
 };

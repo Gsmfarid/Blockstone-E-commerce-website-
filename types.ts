@@ -14,6 +14,14 @@ export interface Specification {
   value: string;
 }
 
+export interface Brand {
+  id: string;
+  name: string;
+  logo?: string;
+  description?: string;
+  origin?: string;
+}
+
 export interface Product {
   id: string;
   sku: string;
@@ -21,12 +29,12 @@ export interface Product {
   brand: string;
   price: number;
   originalPrice?: number;
-  category: 'Men' | 'Women';
+  category: 'Men' | 'Women' | 'Accessories';
+  subCategory?: string;
   image: string;
   secondaryImage?: string;
   images: string[];
   videoUrl?: string;
-  view360Images?: string[];
   description: string;
   specs: Specification[];
   isNew?: boolean;
@@ -36,6 +44,24 @@ export interface Product {
   rating: number;
   stock: number;
   discount?: number;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  subCategories: string[];
+  showOnHome: boolean;
+}
+
+export interface Coupon {
+  id: string;
+  code: string;
+  discountType: 'PERCENT' | 'FIXED';
+  value: number;
+  expiry: string;
+  isActive: boolean;
+  usageCount: number;
 }
 
 export interface CartItem extends Product {
@@ -53,7 +79,7 @@ export interface DeliveryOption {
 
 export type PaymentMethod = 'CARD' | 'BKASH' | 'NAGAD' | 'COD';
 export type UserRole = 'ADMIN' | 'MANAGER' | 'STAFF' | 'EDITOR' | 'USER';
-export type OrderStatus = 'PENDING' | 'SHIPPED' | 'DELIVERED' | 'RETURNED';
+export type OrderStatus = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
 export type Currency = 'BDT' | 'USD';
 export type Language = 'EN' | 'BN';
 
@@ -77,6 +103,8 @@ export interface User {
   avatar?: string;
   loyaltyPoints: number;
   addresses: Address[];
+  status: 'ACTIVE' | 'BLOCKED';
+  joinedDate: string;
 }
 
 export interface Order {
@@ -96,6 +124,7 @@ export interface Order {
   paymentMethod: PaymentMethod;
   status: OrderStatus;
   date: string;
+  paymentStatus: 'PAID' | 'UNPAID' | 'REFUNDED';
 }
 
 export interface OrderDetails {
@@ -113,4 +142,15 @@ export interface OrderDetails {
   };
   paymentMethod: PaymentMethod;
   deliveryOption: string;
+}
+
+export interface SiteConfig {
+  siteName: string;
+  logoUrl: string;
+  contactEmail: string;
+  contactPhone: string;
+  aboutText: string;
+  privacyPolicy: string;
+  defaultCurrency: Currency;
+  seoTitle: string;
 }
